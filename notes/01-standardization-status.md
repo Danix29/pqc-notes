@@ -1,6 +1,6 @@
 # 01. Where PQC standardization stands
 
-Last verified: 29 December 2026 · Primary sources: NIST, IETF, EU, NSA, OpenSSH, Cloudflare · Related lab: [pq-tls-lab](https://github.com/Danix29/pq-tls-lab)
+Last verified: 29 December 2026 · Primary sources: NIST, IETF, EU, NSA, NCSC, BSI, OpenSSH, Cloudflare, Signal, Apple · Related lab: [pq-tls-lab](https://github.com/Danix29/pq-tls-lab)
 
 Numbers in brackets point to the primary sources at the end of this note.
 
@@ -49,8 +49,11 @@ Notes on the table:
 
 > [!WARNING]
 > **Non-final standards:** as of 29 December 2026, neither **FIPS 206 (FN-DSA)** nor the **HQC**
-> FIPS has been published even as an initial public draft. Treat vendor claims of "FIPS 206
-> compliance" with caution; encodings and parameter details may still change before finalization.
+> FIPS has been published even as an initial public draft. The HQC authors issued post-selection
+> specifications v5.0 (August 2025) and v5.1 (9 November 2026) — also referenced in the individual
+> Internet-Draft `draft-na-cfrg-hqc-pqc-00` (not adopted by the CFRG WG) [27]. Treat vendor claims
+> of "FIPS 206 compliance" with caution; encodings and parameter details may still change before
+> finalization.
 
 ### Quantitative sizes: how big are the keys, ciphertexts and signatures?
 
@@ -77,8 +80,9 @@ All sizes are in **bytes**. Classical baselines (`X25519`, `ECDSA P-256`) are sh
 | `Falcon-512` *(pre-FIPS 206)* | Signature | 1 | 897 | 666 *(padded)* | NIST IR 8413, Table 8 [5] |
 | `Falcon-1024` *(pre-FIPS 206)* | Signature | 5 | 1,793 | 1,280 *(padded)* | NIST IR 8413, Table 8 [5] |
 
-*(HQC values are from the Round 4 specification cited in NIST IR 8545; final FIPS parameters may
-shift. SLH-DSA sizes are identical for SHA2 and SHAKE variants at the same parameter set.)*
+*(HQC values are from the Round 4 specification cited in NIST IR 8545; post-selection v5.0/v5.1
+[27] introduced pre-FIPS adjustments, and final NIST FIPS parameters may still shift. SLH-DSA
+sizes are identical for SHA2 and SHAKE variants at the same parameter set.)*
 
 ## Mathematical families and additional signatures (Round 3)
 
@@ -146,6 +150,19 @@ Why signature size dominates in TLS — measured in my own lab
 All three timelines converge on **2030–2031** for high-value systems and **2035** for broad
 retirement of RSA and ECC.
 
+**Coordinated December 2026 acceleration statements:** on 3 December 2026, NIST affirmed
+confidence in FIPS 203/204/205 while announcing it will release a revised, more aggressive
+deprecation timeline for quantum-vulnerable algorithms [24], alongside coordinated early-December
+advisories from NSA (2 December) [13], the UK NCSC (2 December, reiterating priority milestones
+by 2031) [25], and Germany's BSI (3 December, noting that migration timelines may need to be
+shortened further) [26].
+
+**Policy split on hybrids (BSI/ANSSI vs NSA CNSA 2.0):** European agencies such as BSI and ANSSI
+mandate or strongly favor hybrid PQ/traditional modes during transition, whereas NSA CNSA 2.0
+prefers pure PQC (`ML-KEM-1024`, `ML-DSA-87`) for National Security Systems and tolerates hybrids
+only where protocol standards lack pure-PQ options — explored further in
+[Note 02](02-hndl-and-crypto-agility.md).
+
 ## Protocols, certificates and real-world deployment
 
 Algorithms are only half the story; they also need encodings in the protocols that carry them.
@@ -153,15 +170,16 @@ Algorithms are only half the story; they also need encodings in the protocols th
 | What | Document | Status (Dec 2026) |
 |---|---|---|
 | Hybrid key exchange in TLS 1.3 (`X25519MLKEM768` et al.) | RFC 10024 [15] | Proposed Standard, Aug 2026 |
-| ML-DSA signatures in TLS 1.3 | `draft-ietf-tls-mldsa-06` [16] | Internet-Draft, Sep 2026 (IESG review) |
+| ML-DSA signatures in TLS 1.3 | `draft-ietf-tls-mldsa-06` [16] | Internet-Draft, Sep 2026 (RFC Ed Queue, awaiting `rfc8446bis`) |
 | ML-DSA in X.509 certificates | RFC 9881 [17] | Proposed Standard, Oct 2025 |
 | ML-KEM in X.509 certificates | RFC 9935 [18] | Proposed Standard, Mar 2026 |
 | SLH-DSA in X.509 certificates | RFC 9814 [19] | Proposed Standard, Jul 2025 |
 | Merkle Tree Certificates (MTC) | `draft-ietf-plants-merkle-tree-certs-09` [20] | Internet-Draft, WG Last Call (11 Dec 2026) |
 
 > [!WARNING]
-> **Draft protocol status:** `draft-ietf-tls-mldsa-06` and `draft-ietf-plants-merkle-tree-certs-09`
-> are Internet-Drafts, not final RFCs. Wire formats can still change before RFC publication.
+> **Draft protocol status:** `draft-ietf-tls-mldsa-06` is in the RFC Editor Queue (awaiting
+> `rfc8446bis`, no RFC number assigned yet) and `draft-ietf-plants-merkle-tree-certs-09` is an
+> Internet-Draft. Wire formats can still change before RFC publication.
 
 **Where PQC key exchange is already deployed in production:**
 
@@ -174,6 +192,12 @@ Algorithms are only half the story; they also need encodings in the protocols th
   (`ssl_set_cert:unknown certificate type`).
 - **OpenSSH:** added `mlkem768x25519-sha256` in OpenSSH 9.9 and made it the **default key
   exchange in OpenSSH 10.0** (April 2025) [23].
+- **End-to-end encrypted messaging:** **Signal** rolled out **`PQXDH`** (2023) to add ML-KEM
+  protection to initial asynchronous key establishment [28], and later introduced the **Sparse
+  Post-Quantum Ratchet (`SPQR`)** combined with its Double Ratchet ("Triple Ratchet", October
+  2025) for continuous post-quantum forward secrecy and post-compromise security [29]. **Apple
+  iMessage `PQ3`** (rolling out from iOS 17.4, February 2024) pairs hybrid Curve25519 + ML-KEM-1024
+  initial key establishment with periodic post-quantum rekeying across ongoing sessions [30].
 - **Merkle Tree Certificates (MTC):** to avoid sending multi-kilobyte ML-DSA intermediate chains on
   every TLS handshake (such as the 15,837 B measured above), the IETF `plants` working group is
   advancing MTC [20] so clients validate inclusion proofs against a trusted tree head rather than
@@ -225,8 +249,9 @@ Algorithms are only half the story; they also need encodings in the protocols th
     https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography
 15. IETF, *RFC 10024: Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for
     TLS 1.3*, August 2026. https://datatracker.ietf.org/doc/rfc10024/
-16. IETF, *draft-ietf-tls-mldsa-06: Use of ML-DSA in TLS 1.3*, September 2026.
-    https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/
+16. IETF, *draft-ietf-tls-mldsa-06: Use of ML-DSA in TLS 1.3*, September 2026 (IESG approved,
+    RFC Ed Queue). https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/ ·
+    https://datatracker.ietf.org/doc/draft-ietf-tls-mldsa/writeup/
 17. IETF, *RFC 9881: Algorithm Identifiers for ML-DSA in X.509*, October 2025.
     https://datatracker.ietf.org/doc/rfc9881/
 18. IETF, *RFC 9935: Algorithm Identifiers for ML-KEM in X.509*, March 2026.
@@ -241,6 +266,26 @@ Algorithms are only half the story; they also need encodings in the protocols th
     https://github.com/openssl/openssl/blob/openssl-3.5/NEWS.md
 23. OpenSSH, *Post-Quantum Cryptography* (`mlkem768x25519-sha256` default since 10.0).
     https://www.openssh.org/pq.html
+24. NIST, *NIST Statement on Implications of Recent Research on Cryptographic Security*,
+    3 December 2026.
+    https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security
+25. NCSC (UK), *NCSC advises urgent action on migration to post-quantum cryptography*,
+    2 December 2026.
+    https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography
+26. BSI (Germany), *BSI rät zu zügigem und konsequentem Umstieg auf quantensichere Kryptografie*,
+    3 December 2026.
+    https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html
+27. HQC team, *Hamming Quasi-Cyclic (HQC) Specification v5.1*, 9 November 2026.
+    https://pqc-hqc.org/doc/hqc_specifications_v5.1.pdf · individual Internet-Draft
+    `draft-na-cfrg-hqc-pqc-00` (5 December 2026, not adopted by the CFRG WG):
+    https://datatracker.ietf.org/doc/draft-na-cfrg-hqc-pqc/
+28. Signal, *The PQXDH Key Agreement Protocol*, 2023–2024.
+    https://signal.org/docs/specifications/pqxdh/
+29. Signal, *Signal Protocol and Post-Quantum Ratchets (SPQR / Triple Ratchet)*, 2 October 2025.
+    https://signal.org/blog/spqr/
+30. Apple Security Engineering and Architecture, *iMessage with PQ3: The new state of the art in
+    quantum-secure messaging at scale*, 21 February 2024.
+    https://security.apple.com/blog/imessage-pq3/
 
 ---
 

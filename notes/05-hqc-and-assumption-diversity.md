@@ -101,6 +101,15 @@ All byte counts and representative x86_64 cycle counts below are from **FIPS 203
 variants trade slightly more complex key generation for faster KeyGen (e.g., 114,189k cycles for
 `mceliece348864f`), with identical key/ciphertext sizes [1, 8].*
 
+> [!WARNING]
+> **Post-selection HQC revisions (pre-FIPS):** as of 29 December 2026, NIST has not yet published
+> a draft FIPS for HQC. Post-selection, the HQC team released specification **v5.0** (22 August
+> 2025, incorporating IND-CCA2/FO-layer fixes) and **v5.1** (9 November 2026, adjusting parameters
+> and 32-byte seed decapsulation keys) [9], also summarized in the individual Internet-Draft
+> `draft-na-cfrg-hqc-pqc-00` (an individual submission not yet adopted by the CFRG working group)
+> [10]. The table above retains NIST IR 8545's Round 4 figures for direct comparison against BIKE
+> and Classic McEliece; final NIST FIPS parameters and encodings may still change.
+
 ### Amortization: when does Classic McEliece's huge key ever pay off?
 
 If a single static public key is distributed once and receives $N$ encapsulations, total wire bytes
@@ -163,6 +172,12 @@ ciphertexts are roughly 3× larger.
 7. *Structural cryptanalysis of classic McEliece: Assessment of claims, costs and evidence*,
    October 2026. https://arxiv.org/abs/2610.31196
 8. Classic McEliece team, *Implementation & Sizes*. https://classic.mceliece.org/impl.html
+9. HQC team, *Hamming Quasi-Cyclic (HQC) Specification v5.1*, 9 November 2026 (incorporating
+   post-selection v5.0 revisions from August 2025).
+   https://pqc-hqc.org/doc/hqc_specifications_v5.1.pdf
+10. IETF individual Internet-Draft, *draft-na-cfrg-hqc-pqc-00: Hamming Quasi-Cyclic (HQC)*
+    (individual submission, not adopted by the CFRG WG), 5 December 2026.
+    https://datatracker.ietf.org/doc/draft-na-cfrg-hqc-pqc/
 
 ---
 
