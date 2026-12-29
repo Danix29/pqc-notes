@@ -152,4 +152,4 @@ What goes on the wire per TLS handshake:
 
 ---
 
-← [05. HQC and assumption diversity](05-hqc-and-assumption-diversity.md) · [Index](../README.md) · [Glossary](../glossary.md)
+← [05. HQC and assumption diversity](05-hqc-and-assumption-diversity.md) · [Index](../README.md) · Next: [07. Implementing constant-time ML-KEM in practice](07-constant-time-mlkem-in-practice.md) →

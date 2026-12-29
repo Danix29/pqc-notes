@@ -223,6 +223,37 @@ def check_pq_tls_lab_chains_and_wan() -> None:
         print(f"OK  pq-tls-lab WAN 100 ms: {leaf_ta:.1f} -> {ca1_ta:.1f} ms (+98.5 ms)")
 
 
+def check_barrett_compress() -> None:
+    # Exact Barrett multiplier M = ceil(2^36 / 3329) = 20_642_679 (zero division instructions).
+    q = 3329
+    m = 20_642_679
+    shift = 36
+    for d in (1, 4, 5, 10, 11):
+        mask = (1 << d) - 1
+        for x in range(q):
+            exact = (((x << d) + q // 2) // q) & mask
+            barrett = ((((x << d) + q // 2) * m) >> shift) & mask
+            assert barrett == exact, f"Barrett Compress_d mismatch d={d} x={x}: {barrett} != {exact}"
+    print("OK  Barrett Compress_d (M=20,642,679, >>36): exact on all x in 0..3328, d in {1,4,5,10,11}")
+
+
+def check_mlkem_ct_lab_acvp() -> None:
+    acvp_json = (
+        Path(__file__).resolve().parent.parent.parent
+        / "mlkem-ct-lab"
+        / "results"
+        / "nist-acvp-fips203.json"
+    )
+    if not acvp_json.exists():
+        print(f"SKIP mlkem-ct-lab ACVP cross-check ({acvp_json} not found)")
+        return
+    data = json.loads(acvp_json.read_text(encoding="utf-8"))
+    passed = int(data["total_passed"])
+    total = int(data["total_vectors"])
+    assert passed == total == 240, f"ACVP mismatch: {passed}/{total}"
+    print(f"OK  mlkem-ct-lab NIST ACVP FIPS 203: {passed}/{total} PASS")
+
+
 def main() -> int:
     for p in ML_KEM_SETS:
         check_ml_kem(p)
@@ -231,10 +262,12 @@ def main() -> int:
     for s in SLH_DSA_SETS:
         check_slh_dsa(s)
     check_ntt_roots()
+    check_barrett_compress()
     check_mtc_proof_sizes()
     check_mceliece_amortization()
     check_pq_tls_lab()
     check_pq_tls_lab_chains_and_wan()
+    check_mlkem_ct_lab_acvp()
     print("All checks passed.")
     return 0
 

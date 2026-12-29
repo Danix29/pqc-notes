@@ -42,6 +42,7 @@ nav:
   - "04. Side channels in ML-KEM and ML-DSA": notes/04-side-channels-mlkem-mldsa.md
   - "05. HQC and assumption diversity": notes/05-hqc-and-assumption-diversity.md
   - "06. PQ-TLS 1.3 and Merkle Tree Certificates": notes/06-pq-tls-and-merkle-tree-certs.md
+  - "07. Constant-time ML-KEM in practice": notes/07-constant-time-mlkem-in-practice.md
   - Glossary & Notation: glossary.md
 
 markdown_extensions:

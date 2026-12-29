@@ -1,6 +1,6 @@
 # 04. Side channels in ML-KEM and ML-DSA
 
-Last verified: 29 December 2026 · Primary sources: KyberSlash (TCHES 2025), NIST FIPS 203 & 204, dudect, SILENT, Adjonyo et al. (2025), ePrint 2024/1709 · Related lab: [pq-tls-lab](https://github.com/Danix29/pq-tls-lab)
+Last verified: 29 December 2026 · Primary sources: KyberSlash (TCHES 2025), NIST FIPS 203 & 204, dudect, SILENT, Adjonyo et al. (2025), ePrint 2024/1709 · Related labs: [pq-tls-lab](https://github.com/Danix29/pq-tls-lab), [mlkem-ct-lab](https://github.com/Danix29/mlkem-ct-lab)
 
 Numbers in brackets point to the primary sources at the end of this note. Mathematical correctness
 does **not** imply implementation security: nearly all practical PQC breaks against standardized
@@ -135,8 +135,9 @@ automated toolchain and audited Round 1 and Round 2 NIST additional-signature ca
    required and physically protected.
 4. **Watch the clock:** in [pq-tls-lab](https://github.com/Danix29/pq-tls-lab), TLS 1.3 handshake
    throughput includes full server signing and client verification, yet coarse loopback timing is
-   *not* a side-channel audit — measuring real leak resistance requires dedicated harnesses like
-   `SILENT` or `dudect` on pinned hardware.
+   *not* a side-channel audit — see [mlkem-ct-lab](https://github.com/Danix29/mlkem-ct-lab) and
+   [Note 07](07-constant-time-mlkem-in-practice.md) for layered `objdump` + Valgrind/`TIMECOP` +
+   `dudect`/quantile auditing of a zero-dependency FIPS 203 implementation.
 
 ## Sources
 

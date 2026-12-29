@@ -15,7 +15,7 @@
   <a href="https://danix29.github.io/pqc-notes/"><img alt="Read on GitHub Pages" src="https://img.shields.io/badge/docs-GitHub%20Pages-1e5631?style=flat-square"></a>
   <img alt="Last verified 2026-12-29" src="https://img.shields.io/badge/last%20verified-2026--12--29-1e5631?style=flat-square">
   <img alt="Sources: NIST, IETF, ePrint" src="https://img.shields.io/badge/sources-NIST%20%C2%B7%20IETF%20%C2%B7%20NSA%20%C2%B7%20EU-555?style=flat-square">
-  <img alt="Notes: 6 of 6" src="https://img.shields.io/badge/notes-6%20of%206-161616?style=flat-square">
+  <img alt="Notes: 7 of 7" src="https://img.shields.io/badge/notes-7%20of%207-161616?style=flat-square">
   <a href="LICENSE"><img alt="CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey?style=flat-square"></a>
 </p>
 
@@ -27,9 +27,12 @@ note carries the date its facts were last checked, and anything that is my own i
 is marked with a `> [!NOTE]` callout. Corrections are welcome as
 [issues](https://github.com/Danix29/pqc-notes/issues).
 
-The measurements I cite come from my own lab,
-**[pq-tls-lab](https://github.com/Danix29/pq-tls-lab)**, which measures TLS 1.3 handshakes with
-ML-KEM, ML-DSA certificate chains and captured TCP segments byte by byte.
+The empirical measurements I cite come from two companion labs:
+**[pq-tls-lab](https://github.com/Danix29/pq-tls-lab)** (TLS 1.3 handshakes with ML-KEM, ML-DSA
+chains, TCP/WAN latency, and RFC 8879 compression) and
+**[mlkem-ct-lab](https://github.com/Danix29/mlkem-ct-lab)** (zero-dependency constant-time Rust
+FIPS 203 validated against 240/240 NIST ACVP vectors, OpenSSL 3.5.10, `objdump`, Valgrind/`TIMECOP`,
+and `dudect`).
 
 ## The notes
 
@@ -41,6 +44,7 @@ ML-KEM, ML-DSA certificate chains and captured TCP segments byte by byte.
 | 04 | **[Side channels in ML-KEM and ML-DSA](notes/04-side-channels-mlkem-mldsa.md)** | KyberSlash1/2, compiler-induced `DIV` leaks, ML-DSA rejection sampling & hedged signing, FN-DSA floating-point risks, and CT tooling (`TIMECOP`, `Binsec/Rel2`, `dudect`, `SILENT`) | Done · verified 2026-12-29 |
 | 05 | **[HQC and assumption diversity](notes/05-hqc-and-assumption-diversity.md)** | Lattice monoculture, Rainbow/SIKE/HAWK/Classic McEliece lessons (incl. Sep 2026 BSI advisory), HQC vs BIKE vs McEliece (NIST IR 8545), and TLS 1.3 implications | Done · verified 2026-12-29 |
 | 06 | **[Post-quantum TLS 1.3 and Merkle Tree Certificates](notes/06-pq-tls-and-merkle-tree-certs.md)** | Handshake wire anatomy, `ClientHello` MTU & `IW10` RTT cliff (`+98.5 ms`), RFC 8879 `zlib` negative result (`7.98 b/B` entropy), and MTC inclusion proofs (`640–768 B`) | Done · verified 2026-12-29 |
+| 07 | **[Implementing constant-time ML-KEM in practice](notes/07-constant-time-mlkem-in-practice.md)** | Final FIPS 203 `G(d \|\| k)`, §7.2/§7.3 checks (240/240 ACVP), Barrett `M = 20,642,679` vs `gcc -Os` `DIV`, secret-slice `TIMECOP`, and `dudect` + quantile shifts | Done · verified 2026-12-29 |
 
 Reference pages: **[Glossary & Notation](glossary.md)** · **[BibTeX bibliography (`references.bib`)](references.bib)**
 
