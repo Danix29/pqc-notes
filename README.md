@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/Danix29/pqc-notes/actions/workflows/links.yml"><img alt="Link check" src="https://github.com/Danix29/pqc-notes/actions/workflows/links.yml/badge.svg?style=flat-square"></a>
+  <a href="https://danix29.github.io/pqc-notes/"><img alt="Read on GitHub Pages" src="https://img.shields.io/badge/docs-GitHub%20Pages-1e5631?style=flat-square"></a>
   <img alt="Last verified 2026-12-29" src="https://img.shields.io/badge/last%20verified-2026--12--29-1e5631?style=flat-square">
   <img alt="Sources: NIST, IETF, ePrint" src="https://img.shields.io/badge/sources-NIST%20%C2%B7%20IETF%20%C2%B7%20NSA%20%C2%B7%20EU-555?style=flat-square">
   <img alt="Notes: 5 of 5" src="https://img.shields.io/badge/notes-5%20of%205-161616?style=flat-square">
