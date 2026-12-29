@@ -1,0 +1,33 @@
+name: links
+
+on:
+  push:
+    paths:
+      - "**/*.md"
+      - ".github/workflows/links.yml"
+  pull_request:
+    paths:
+      - "**/*.md"
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Check Markdown links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8  # v2.9.0
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --method get
+            --timeout 20
+            --max-retries 2
+            --accept 200,204,206,403,429
+            README.md notes/*.md
+          fail: true

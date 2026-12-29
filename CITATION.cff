@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you cite these study notes, please reference the repository as below."
+title: "pqc-notes: post-quantum cryptography studied from the primary sources"
+type: dataset
+authors:
+  - family-names: "del Nogal Buchanan"
+    given-names: "Daniel"
+repository-code: "https://github.com/Danix29/pqc-notes"
+license: CC-BY-4.0
+keywords:
+  - post-quantum cryptography
+  - NIST
+  - FIPS 203
+  - FIPS 204
+  - FIPS 205
+  - TLS 1.3
+  - crypto-agility
