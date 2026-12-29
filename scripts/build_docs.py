@@ -83,11 +83,14 @@ def rewrite_links(text: str, *, is_index: bool) -> str:
     if is_index:
         text = text.replace("(LICENSE)", f"({REPO_BLOB}/LICENSE)")
         text = text.replace("(CITATION.cff)", f"({REPO_BLOB}/CITATION.cff)")
+        text = text.replace("(references.bib)", f"({REPO_BLOB}/references.bib)")
         text = text.replace(
             "(scripts/verify_sizes.py)", f"({REPO_BLOB}/scripts/verify_sizes.py)"
         )
     else:
         text = text.replace("(../README.md)", "(../index.md)")
+        text = text.replace("(README.md)", "(index.md)")
+        text = text.replace("(references.bib)", f"({REPO_BLOB}/references.bib)")
         text = text.replace(
             "(../scripts/verify_sizes.py)", f"({REPO_BLOB}/scripts/verify_sizes.py)"
         )
@@ -107,6 +110,12 @@ def main() -> int:
     index_md = (ROOT / "README.md").read_text(encoding="utf-8")
     index_md = rewrite_links(normalize_display_math(convert_callouts(index_md)), is_index=True)
     (OUT / "index.md").write_text(index_md, encoding="utf-8")
+
+    glossary_md = (ROOT / "glossary.md").read_text(encoding="utf-8")
+    glossary_md = rewrite_links(
+        normalize_display_math(convert_callouts(glossary_md)), is_index=False
+    )
+    (OUT / "glossary.md").write_text(glossary_md, encoding="utf-8")
 
     for note in sorted((ROOT / "notes").glob("*.md")):
         content = note.read_text(encoding="utf-8")

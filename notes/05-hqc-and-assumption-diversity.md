@@ -166,4 +166,4 @@ ciphertexts are roughly 3× larger.
 
 ---
 
-← [04. Side channels in ML-KEM and ML-DSA](04-side-channels-mlkem-mldsa.md) · [Index](../README.md)
+← [04. Side channels in ML-KEM and ML-DSA](04-side-channels-mlkem-mldsa.md) · [Index](../README.md) · Next: [06. Post-quantum TLS 1.3 and Merkle Tree Certificates](06-pq-tls-and-merkle-tree-certs.md) →

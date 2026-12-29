@@ -134,6 +134,58 @@ def check_pq_tls_lab() -> None:
     )
 
 
+@dataclass(frozen=True)
+class SLHDSAParams:
+    name: str
+    n: int
+    h: int
+    d: int
+    a: int
+    k: int
+    pk_bytes: int
+    sk_bytes: int
+    sig_bytes: int
+
+
+# NIST FIPS 205, Table 2 (SHA2 and SHAKE share identical byte lengths).
+SLH_DSA_SETS = (
+    SLHDSAParams("SLH-DSA-128s", 16, 63, 7, 12, 14, 32, 64, 7856),
+    SLHDSAParams("SLH-DSA-128f", 16, 66, 22, 6, 33, 32, 64, 17088),
+    SLHDSAParams("SLH-DSA-192s", 24, 63, 7, 14, 17, 48, 96, 16224),
+    SLHDSAParams("SLH-DSA-192f", 24, 66, 22, 8, 33, 48, 96, 35664),
+    SLHDSAParams("SLH-DSA-256s", 32, 64, 8, 14, 22, 64, 128, 29792),
+    SLHDSAParams("SLH-DSA-256f", 32, 68, 17, 9, 35, 64, 128, 49856),
+)
+
+
+def check_slh_dsa(p: SLHDSAParams) -> None:
+    wots_len = 2 * p.n + 3  # w = 16 -> ceil(8n/4) = 2n, plus 3 checksum digits
+    pk = 2 * p.n
+    sk = 4 * p.n
+    sig = p.n * (1 + p.k * (1 + p.a) + p.h + p.d * wots_len)
+    assert pk == p.pk_bytes, f"{p.name} pk: {pk} != {p.pk_bytes}"
+    assert sk == p.sk_bytes, f"{p.name} sk: {sk} != {p.sk_bytes}"
+    assert sig == p.sig_bytes, f"{p.name} sig: {sig} != {p.sig_bytes}"
+    print(f"OK  {p.name:12s} pk={pk:2d} B  sk={sk:3d} B  sig={sig:5d} B")
+
+
+def check_ntt_roots() -> None:
+    # FIPS 203: zeta = 17 is a primitive 256th root of unity mod 3329 (17^128 == -1 mod 3329).
+    assert pow(17, 128, 3329) == 3328
+    assert pow(17, 256, 3329) == 1
+    # FIPS 204: zeta = 1753 is a primitive 512th root of unity mod 8380417 (1753^256 == -1).
+    assert pow(1753, 256, 8380417) == 8380416
+    assert pow(1753, 512, 8380417) == 1
+    print("OK  NTT roots: 17^128 == -1 (mod 3329), 1753^256 == -1 (mod 8380417)")
+
+
+def check_mtc_proof_sizes() -> None:
+    for exp, expected in ((20, 640), (24, 768)):
+        proof_b = exp * 32
+        assert proof_b == expected
+        print(f"OK  MTC proof (N=2^{exp}): {proof_b} B")
+
+
 def check_mceliece_amortization() -> None:
     # Level 1 public key + N * ciphertext (FIPS 203 & NIST IR 8545 Tables 7–8).
     def crossover(pk_big: int, ct_small: int, pk_small: int, ct_big: int) -> int:
@@ -147,13 +199,42 @@ def check_mceliece_amortization() -> None:
     print(f"OK  McEliece-348864 crossover: N={n_vs_mlkem512} vs ML-KEM-512, N={n_vs_hqc128} vs hqc-128")
 
 
+def check_pq_tls_lab_chains_and_wan() -> None:
+    lab_res = Path(__file__).resolve().parent.parent.parent / "pq-tls-lab" / "results"
+    chains_json = lab_res / "linux-openssl-3.5.10-chains.json"
+    wan_json = lab_res / "linux-openssl-3.5.10-wan.json"
+    if chains_json.exists():
+        cdata = json.loads(chains_json.read_text(encoding="utf-8"))
+        by_lbl = {r["label"]: r for r in cdata["results"]}
+        ca1 = by_lbl["ML-DSA-65 (+1 CA)"]
+        assert ca1["exceeds_iw10"] is True
+        assert ca1["handshake"]["bytes_read"] == 15837
+        print("OK  pq-tls-lab chains: ML-DSA-65 (+1 CA) = 15,837 B (> IW10)")
+    if wan_json.exists():
+        wdata = json.loads(wan_json.read_text(encoding="utf-8"))
+        wby_lbl = {r["label"]: r for r in wdata["results"]}
+        leaf_ta = wby_lbl["ML-DSA-65 · X25519MLKEM768 (leaf)"]["profiles"]["transatlantic_100ms"][
+            "p50_ms"
+        ]
+        ca1_ta = wby_lbl["ML-DSA-65 · X25519MLKEM768 (+1 CA)"]["profiles"]["transatlantic_100ms"][
+            "p50_ms"
+        ]
+        assert round(ca1_ta - leaf_ta, 1) == 98.5
+        print(f"OK  pq-tls-lab WAN 100 ms: {leaf_ta:.1f} -> {ca1_ta:.1f} ms (+98.5 ms)")
+
+
 def main() -> int:
     for p in ML_KEM_SETS:
         check_ml_kem(p)
     for p in ML_DSA_SETS:
         check_ml_dsa(p)
+    for s in SLH_DSA_SETS:
+        check_slh_dsa(s)
+    check_ntt_roots()
+    check_mtc_proof_sizes()
     check_mceliece_amortization()
     check_pq_tls_lab()
+    check_pq_tls_lab_chains_and_wan()
     print("All checks passed.")
     return 0
 

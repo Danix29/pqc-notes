@@ -77,7 +77,7 @@ Three practical lessons fall straight out of those numbers:
   and `ML-DSA-87` (+1 CA) reaches **21,071 B** (17 segments). Over an emulated **100 ms RTT** link
   (MTU 1500, real kernel TCP in `pq-tls-lab`), `ML-DSA-65 (leaf)` completes in **208.0 ms**
   (2 RTTs, 1 burst) while `ML-DSA-65 (+1 CA)` splits into 2 bursts and jumps to **306.6 ms**
-  (3 RTTs, **+98.6 ms**). At **60 ms RTT with 1% loss** (25 seeded trials), median rises from
+  (3 RTTs, **+98.5 ms**). At **60 ms RTT with 1% loss** (25 seeded trials), median rises from
   **128.1 ms** to **186.9 ms** and TCP 1-second RTOs appear in the tail (`ML-DSA-65 (+1 CA)` max
   1,214.6 ms; 2-segment `MLKEM1024` `ClientHello` p90 1,145.6 ms). That is why IETF is advancing
   Merkle Tree Certificates (see [Note 01](01-standardization-status.md)).
