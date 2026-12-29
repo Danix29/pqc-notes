@@ -1,16 +1,21 @@
 <h1 align="center">pqc-notes</h1>
 
 <p align="center">
+  <img alt="pqc-notes editorial cover" src="docs/social-preview.png" width="720">
+</p>
+
+<p align="center">
   <strong>Post-quantum cryptography, studied from the primary sources.</strong><br>
   Where the standards stand, why the migration has a deadline, the mathematics behind the
   lattice schemes, and how implementations fail.
 </p>
 
 <p align="center">
-  <img alt="Last verified 2026-11-11" src="https://img.shields.io/badge/last%20verified-2026--11--11-2ea043">
-  <img alt="Sources: NIST, IETF, ePrint" src="https://img.shields.io/badge/sources-NIST%20%C2%B7%20IETF%20%C2%B7%20ePrint-555">
-  <img alt="Notes: 1 of 5" src="https://img.shields.io/badge/notes-1%20of%205-1f6feb">
-  <a href="LICENSE"><img alt="CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey"></a>
+  <a href="https://github.com/Danix29/pqc-notes/actions/workflows/links.yml"><img alt="Link check" src="https://github.com/Danix29/pqc-notes/actions/workflows/links.yml/badge.svg?style=flat-square"></a>
+  <img alt="Last verified 2026-12-29" src="https://img.shields.io/badge/last%20verified-2026--12--29-1e5631?style=flat-square">
+  <img alt="Sources: NIST, IETF, ePrint" src="https://img.shields.io/badge/sources-NIST%20%C2%B7%20IETF%20%C2%B7%20NSA%20%C2%B7%20EU-555?style=flat-square">
+  <img alt="Notes: 2 of 5" src="https://img.shields.io/badge/notes-2%20of%205-161616?style=flat-square">
+  <a href="LICENSE"><img alt="CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey?style=flat-square"></a>
 </p>
 
 ---
@@ -18,18 +23,19 @@
 I am a Computer Engineering student at Universidad de Alcalá, learning post-quantum
 cryptography. These are my study notes. Every factual claim links to a primary source, every
 note carries the date its facts were last checked, and anything that is my own interpretation
-is marked as such. Corrections are welcome as [issues](https://github.com/Danix29/pqc-notes/issues).
+is marked with a `> [!NOTE]` callout. Corrections are welcome as
+[issues](https://github.com/Danix29/pqc-notes/issues).
 
 The measurements I cite come from my own lab,
 **[pq-tls-lab](https://github.com/Danix29/pq-tls-lab)**, which measures TLS 1.3 handshakes with
-ML-KEM and ML-DSA byte by byte.
+ML-KEM, ML-DSA certificate chains and captured TCP segments byte by byte.
 
 ## The notes
 
 | # | Note | What you get from it | Status |
 |:-:|---|---|:-:|
-| 01 | **[Where PQC standardization stands](notes/01-standardization-status.md)** | The NIST standards and their status, the 9 signature candidates still in play, the US and EU deadlines, and the IETF documents that put PQC into TLS and X.509 | Done · verified 2026-11-11 |
-| 02 | Harvest now, decrypt later, and crypto-agility | How to decide what to migrate first, and why systems must be able to swap algorithms | Planned |
+| 01 | **[Where PQC standardization stands](notes/01-standardization-status.md)** | NIST standards & exact byte sizes, Round 3 signatures (8 active after HAWK withdrawal), US/CNSA 2.0/EU deadlines, IETF docs incl. MTC, and real-world deployment | Done · verified 2026-12-29 |
+| 02 | **[Harvest now, decrypt later, and crypto-agility](notes/02-hndl-and-crypto-agility.md)** | Mosca's inequality ($x + y > z$), lab-backed KEM-vs-signature cost asymmetry, BSI/ANSSI vs NSA CNSA 2.0 on hybrids, and RFC 7696 agility layers & anti-patterns | Done · verified 2026-12-29 |
 | 03 | LWE and Module-LWE from first principles | The hard problem under ML-KEM and ML-DSA, built up from linear algebra | Planned |
 | 04 | Side channels in ML-KEM and ML-DSA | KyberSlash, constant-time code, and what "a correct implementation" really requires | Planned |
 | 05 | HQC and diversity of assumptions | Why NIST wants a second KEM that does not rely on lattices | Planned |
@@ -44,20 +50,23 @@ timeline
          : FIPS 204 ML-DSA
          : FIPS 205 SLH-DSA
          : Signatures round 2 (14)
-    2025 : HQC selected
-         : EU PQC roadmap
+    2025 : HQC selected (Mar)
+         : EU PQC roadmap (Jun)
+         : RFC 9814 SLH-DSA in X.509
          : SP 800-227 (KEMs)
          : RFC 9881 ML-DSA in X.509
     2026 : RFC 9935 ML-KEM in X.509
-         : Signatures round 3 (9)
+         : Signatures round 3 (8 active; HAWK withdrawn)
          : RFC 10024 hybrid TLS
-         : NIST IR 8547 final
+         : NIST IR 8547 final (Oct)
+         : MTC WG Last Call (Dec)
 ```
 
 **What is coming:**
 
 ```mermaid
 timeline
+    2027 : CNSA 2.0 mandatory for new NSS acquisitions (Jan)
     2030 : NIST deprecates RSA/ECC after 2030
          : US high-impact systems use PQC key exchange
          : EU high-risk use cases migrated
@@ -68,27 +77,29 @@ timeline
 
 ## At a glance: the algorithms
 
-| Algorithm | Role | Hard problem | Status (Nov 2026) |
+| Algorithm | Role | Hard problem | Status (Dec 2026) |
 |---|---|---|---|
 | **ML-KEM** (FIPS 203) | Key encapsulation | Module lattices | Final. ML-KEM-768 is NIST's recommended default |
 | **ML-DSA** (FIPS 204) | Signature | Module lattices | Final |
 | **SLH-DSA** (FIPS 205) | Signature | Hash functions (stateless) | Final |
 | **LMS/HSS, XMSS** (SP 800-208) | Signature | Hash functions (stateful) | Approved |
-| **FN-DSA** (FIPS 206) | Signature | NTRU lattices | Selected; standard not yet final |
+| **FN-DSA** (FIPS 206) | Signature | NTRU lattices | Selected; no draft published yet |
 | **HQC** | Key encapsulation | Error-correcting codes | Selected March 2025; FIPS in development |
 
-Each row is sourced and explained in [note 01](notes/01-standardization-status.md).
+Each row is sourced and explained (with exact byte sizes) in
+[note 01](notes/01-standardization-status.md).
 
 ## How I write these notes
 
 1. **Primary sources first.** A blog post can point me somewhere, but the note cites the
    standard, the RFC or the paper.
 2. **Absolute dates and a "last verified" stamp,** because this field changes month to month.
-3. **Drafts, estimates and my own reading are labelled** as such in the text.
+3. **Drafts, estimates and my own reading are labelled** explicitly using `> [!WARNING]` and
+   `> [!NOTE]` callouts.
 4. **Measured beats asserted.** When a claim can be measured, I measure it in
    [pq-tls-lab](https://github.com/Danix29/pq-tls-lab) and link the data.
 
-## License
+## Citation and license
 
-The text is under [CC BY 4.0](LICENSE): you can reuse it with attribution. Quotations from
-standards remain under their own terms.
+The text is under [CC BY 4.0](LICENSE): you can reuse it with attribution
+([CITATION.cff](CITATION.cff)). Quotations from standards remain under their own terms.
