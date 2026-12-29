@@ -183,9 +183,12 @@ Algorithms are only half the story; they also need encodings in the protocols th
 
 - Why hybrid (classical + PQC) instead of pure ML-KEM, and why do BSI/ANSSI and NSA CNSA 2.0
   disagree? → Covered in **[02. Harvest now, decrypt later, and crypto-agility](02-hndl-and-crypto-agility.md)**.
-- What makes lattice problems hard, and what exactly is Module-LWE? (planned note 03)
-- How do implementations of ML-KEM and ML-DSA leak secrets in practice? (planned note 04)
-- Why is a code-based KEM (HQC) worth standardizing when ML-KEM already exists? (planned note 05)
+- What makes lattice problems hard, and what exactly is Module-LWE? → Covered in
+  **[03. From LWE to Module-LWE: deriving the sizes](03-lwe-and-module-lwe.md)**.
+- How do implementations of ML-KEM and ML-DSA leak secrets in practice? → Covered in
+  **[04. Side channels in ML-KEM and ML-DSA](04-side-channels-mlkem-mldsa.md)**.
+- Why is a code-based KEM (HQC) worth standardizing when ML-KEM already exists? → Covered in
+  **[05. HQC and assumption diversity](05-hqc-and-assumption-diversity.md)**.
 
 ## Sources
 

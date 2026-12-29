@@ -114,9 +114,9 @@ for far too long [10].
 
 ```mermaid
 flowchart TD
-    G["3. Inventory & Governance<br/>CBOM, owners, Mosca x+y priority, deprecation dates"]
-    I["2. Implementation & PKI<br/>No hardcoded key/sig sizes, automated rotation, MTC readiness"]
-    P["1. Protocol & Wire<br/>Algorithm IDs, safe negotiation, size-flexible framing"]
+    G["3. Inventory & Governance — CBOM, owners, Mosca x+y priority, deprecation dates"]
+    I["2. Implementation & PKI — No hardcoded key/sig sizes, automated rotation, MTC readiness"]
+    P["1. Protocol & Wire — Algorithm IDs, safe negotiation, size-flexible framing"]
 
     G --> I --> P
 ```
@@ -147,10 +147,12 @@ What agility requires at each layer:
 ## 5. Questions this leaves me with
 
 - What is Module-LWE, and why do ML-KEM-768 keys and ciphertexts end up at exactly `1,184 B` and
-  `1,088 B`? (planned note 03)
-- Where does real-world ML-KEM / ML-DSA code break via timing side channels? (planned note 04)
+  `1,088 B`? → Covered in
+  **[03. From LWE to Module-LWE: deriving the sizes](03-lwe-and-module-lwe.md)**.
+- Where does real-world ML-KEM / ML-DSA code break via timing side channels? → Covered in
+  **[04. Side channels in ML-KEM and ML-DSA](04-side-channels-mlkem-mldsa.md)**.
 - How does HQC avoid relying on structured lattices, and what is its decryption-failure tradeoff?
-  (planned note 05)
+  → Covered in **[05. HQC and assumption diversity](05-hqc-and-assumption-diversity.md)**.
 
 ## Sources
 
@@ -181,4 +183,4 @@ What agility requires at each layer:
 
 ---
 
-← [01. Where PQC standardization stands](01-standardization-status.md) · [Index](../README.md)
+← [01. Where PQC standardization stands](01-standardization-status.md) · [Index](../README.md) · Next: [03. From LWE to Module-LWE](03-lwe-and-module-lwe.md) →

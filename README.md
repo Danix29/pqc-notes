@@ -14,7 +14,7 @@
   <a href="https://github.com/Danix29/pqc-notes/actions/workflows/links.yml"><img alt="Link check" src="https://github.com/Danix29/pqc-notes/actions/workflows/links.yml/badge.svg?style=flat-square"></a>
   <img alt="Last verified 2026-12-29" src="https://img.shields.io/badge/last%20verified-2026--12--29-1e5631?style=flat-square">
   <img alt="Sources: NIST, IETF, ePrint" src="https://img.shields.io/badge/sources-NIST%20%C2%B7%20IETF%20%C2%B7%20NSA%20%C2%B7%20EU-555?style=flat-square">
-  <img alt="Notes: 2 of 5" src="https://img.shields.io/badge/notes-2%20of%205-161616?style=flat-square">
+  <img alt="Notes: 5 of 5" src="https://img.shields.io/badge/notes-5%20of%205-161616?style=flat-square">
   <a href="LICENSE"><img alt="CC BY 4.0" src="https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey?style=flat-square"></a>
 </p>
 
@@ -36,9 +36,9 @@ ML-KEM, ML-DSA certificate chains and captured TCP segments byte by byte.
 |:-:|---|---|:-:|
 | 01 | **[Where PQC standardization stands](notes/01-standardization-status.md)** | NIST standards & exact byte sizes, Round 3 signatures (8 active after HAWK withdrawal), US/CNSA 2.0/EU deadlines, IETF docs incl. MTC, and real-world deployment | Done · verified 2026-12-29 |
 | 02 | **[Harvest now, decrypt later, and crypto-agility](notes/02-hndl-and-crypto-agility.md)** | Mosca's inequality ($x + y > z$), lab-backed KEM-vs-signature cost asymmetry, BSI/ANSSI vs NSA CNSA 2.0 on hybrids, and RFC 7696 agility layers & anti-patterns | Done · verified 2026-12-29 |
-| 03 | LWE and Module-LWE from first principles | The hard problem under ML-KEM and ML-DSA, built up from linear algebra | Planned |
-| 04 | Side channels in ML-KEM and ML-DSA | KyberSlash, constant-time code, and what "a correct implementation" really requires | Planned |
-| 05 | HQC and diversity of assumptions | Why NIST wants a second KEM that does not rely on lattices | Planned |
+| 03 | **[From LWE to Module-LWE: deriving the sizes](notes/03-lwe-and-module-lwe.md)** | LWE → Ring-LWE → Module-LWE, NTT primes `3329`/`8380417`, exact FIPS 203/204 byte derivations verified by script and matched to `pq-tls-lab` | Done · verified 2026-12-29 |
+| 04 | **[Side channels in ML-KEM and ML-DSA](notes/04-side-channels-mlkem-mldsa.md)** | KyberSlash1/2, compiler-induced `DIV` leaks, ML-DSA rejection sampling & hedged signing, FN-DSA floating-point risks, and CT tooling (`TIMECOP`, `Binsec/Rel2`, `dudect`, `SILENT`) | Done · verified 2026-12-29 |
+| 05 | **[HQC and assumption diversity](notes/05-hqc-and-assumption-diversity.md)** | Lattice monoculture, Rainbow/SIKE/HAWK/Classic McEliece lessons (incl. Sep 2026 BSI advisory), HQC vs BIKE vs McEliece (NIST IR 8545), and TLS 1.3 implications | Done · verified 2026-12-29 |
 
 ## The landscape in one picture
 
@@ -98,6 +98,8 @@ Each row is sourced and explained (with exact byte sizes) in
    `> [!NOTE]` callouts.
 4. **Measured beats asserted.** When a claim can be measured, I measure it in
    [pq-tls-lab](https://github.com/Danix29/pq-tls-lab) and link the data.
+5. **Reproducible arithmetic.** Every FIPS 203/204 byte count, McEliece amortization crossover,
+   and `pq-tls-lab` wire delta is checked by [`scripts/verify_sizes.py`](scripts/verify_sizes.py).
 
 ## Citation and license
 
