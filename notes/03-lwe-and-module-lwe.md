@@ -125,9 +125,11 @@ The packed formulas (verified in [`scripts/verify_sizes.py`](../scripts/verify_s
 - **Private key:** $\text{sk} = 32\,(\rho) + 32\,(K) + 64\,(\text{tr}) + 32\left[(k+\ell)\,\text{bitlen}(2\eta) + k d\right]$.
   For ML-DSA-65 ($\eta = 4 \Rightarrow 4$ bits/coeff): $128 + 32(11 \cdot 4 + 6 \cdot 13) = 128 + 3{,}904 =$ **4,032 B**.
 - **Signature** $(\tilde{c}, \mathbf{z}, \mathbf{h})$:
-  $$\text{sig} = \underbrace{\lambda/4}_{\tilde{c}} + \underbrace{32\,\ell\,\text{bitlen}(2\gamma_1 - 1)}_{\mathbf{z}} + \underbrace{(\omega + k)}_{\mathbf{h}}$$
-  For ML-DSA-65 ($\lambda = 192, \ell = 5, \gamma_1 = 2^{19} \Rightarrow 20$ bits/coeff, $\omega = 55, k = 6$):
-  $48 + 3{,}200 + 61 =$ **3,309 B**.
+
+$$\text{sig} = \underbrace{\lambda/4}_{\tilde{c}} + \underbrace{32\,\ell\,\text{bitlen}(2\gamma_1 - 1)}_{\mathbf{z}} + \underbrace{(\omega + k)}_{\mathbf{h}}$$
+
+For ML-DSA-65 ($\lambda = 192, \ell = 5, \gamma_1 = 2^{19} \Rightarrow 20$ bits/coeff, $\omega = 55, k = 6$):
+$48 + 3{,}200 + 61 =$ **3,309 B**.
 
 Notice *why* ML-DSA signatures are ~10× larger than ECDSA's ~71 B: nearly the entire signature
 (**3,200 B of 3,309 B** in ML-DSA-65) is the masking response vector $\mathbf{z}$, whose coefficients

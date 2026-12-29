@@ -2,6 +2,9 @@ cff-version: 1.2.0
 message: "If you cite these study notes, please reference the repository as below."
 title: "pqc-notes: post-quantum cryptography studied from the primary sources"
 type: dataset
+version: "1.0.0"
+date-released: "2026-12-29"
+url: "https://danix29.github.io/pqc-notes/"
 authors:
   - family-names: "del Nogal Buchanan"
     given-names: "Daniel"
